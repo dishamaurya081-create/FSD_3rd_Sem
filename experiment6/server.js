@@ -1,4 +1,3 @@
-
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -6,37 +5,28 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Home route
-app.get('/', (req, res) => {
-    fs.readFile(path.join(__dirname, 'public', 'index.html'), 'utf8', (err, data) => {
-        if (err) {
-            return res.status(500).send('Error loading Home Page');
-        }
-        res.send(data);
-    });
+// Helper: read an HTML file with fs and send it
+function serveFile(res, fileName) {
+  const filePath = path.join(__dirname, 'views', fileName);
+
+  fs.readFile(filePath, 'utf8', (err, data) => {
+    if (err) {
+      res.status(500).send('<h1>500 - Server Error</h1>');
+      return;
+    }
+    res.status(200).type('html').send(data);
+  });
+}
+
+app.get('/', (req, res) => serveFile(res, 'index.html'));
+app.get('/about', (req, res) => serveFile(res, 'about.html'));
+app.get('/contact', (req, res) => serveFile(res, 'contact.html'));
+
+// 404 for any other route
+app.use((req, res) => {
+  res.status(404).send('<h1>404 - Page Not Found</h1>');
 });
 
-// About route
-app.get('/about', (req, res) => {
-    fs.readFile(path.join(__dirname, 'public', 'about.html'), 'utf8', (err, data) => {
-        if (err) {
-            return res.status(500).send('Error loading About Page');
-        }
-        res.send(data);
-    });
-});
-
-// Contact rout
-app.get('/contact', (req, res) => {
-    fs.readFile(path.join(__dirname, 'public', 'contact.html'), 'utf8', (err, data) => {
-        if (err) {
-            return res.status(500).send('Error loading Contact Page');
-        }
-        res.send(data);
-    });
-});
-
-//Start the server
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
