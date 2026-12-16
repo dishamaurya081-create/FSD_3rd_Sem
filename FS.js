@@ -12,7 +12,7 @@ fs.appendFileSync('data.txt', ' How are you?');
 //read updated data
 console.log(fs.readFileSync('data.txt', 'utf8'));
 
-//delete
+//delet
 fs.unlinkSync('data.txt');
 
 console.log("File deleted successfully!");
