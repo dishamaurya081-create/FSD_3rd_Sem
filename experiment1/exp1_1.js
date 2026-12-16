@@ -12,6 +12,6 @@ myEmitter.on('exit', () => {
     console.log("Goodbye! Exiting program...");
 });
 
-// Trigger events
+// Trigger event
 myEmitter.emit('greet');
 myEmitter.emit('exit');
