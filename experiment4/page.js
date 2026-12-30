@@ -34,7 +34,7 @@ const root = {
 
 const app = express();
 
-// GraphQL endpoint
+// GraphQL endpoin
 app.use(
   "/graphql",
   graphqlHTTP({
