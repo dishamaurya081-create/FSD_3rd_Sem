@@ -8,7 +8,7 @@ const server = http.createServer((req, res) => {
     // Headers
     res.setHeader('Content-Type', 'text/plain');
 
-    // Response
+    // Respons
     res.end('Hello World');
 });
 
