@@ -75,7 +75,7 @@ app.put("/users/:id", (req, res) => {
     });
 });
 
-// DELETE - Delete a user
+// DELETE -- Delete a user
 app.delete("/users/:id", (req, res) => {
     const id = parseInt(req.params.id);
 
