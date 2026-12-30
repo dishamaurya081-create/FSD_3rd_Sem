@@ -1,4 +1,4 @@
-// experiment1/exp1_3.js
+
 console.log("Start");
 
 setTimeout(() => {
