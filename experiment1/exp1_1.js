@@ -7,7 +7,7 @@ myEmitter.on('greet', () => {
     console.log("Hello! Welcome to Node.js");
 });
 
-// exit event
+// exit even
 myEmitter.on('exit', () => {
     console.log("Goodbye! Exiting program...");
 });
