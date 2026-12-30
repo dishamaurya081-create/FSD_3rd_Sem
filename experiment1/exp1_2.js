@@ -7,7 +7,7 @@ button.on('click', () => {
     console.log("Button was clicked!");
 });
 
-// Mouseover even
+// Mouseover eve
 button.on('mouseover', () => {
     console.log("Mouse is over the button!");
 });
