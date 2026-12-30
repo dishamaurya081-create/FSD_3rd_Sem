@@ -11,7 +11,7 @@ let data = fs.readFileSync('student.txt', 'utf8');
 console.log("\nFile Content:");
 console.log(data);
 
-// UPDAT
+// UPDATE
 fs.appendFileSync('student.txt', '\nCourse: CSE');
 
 console.log("\nFile updated successfully.");
